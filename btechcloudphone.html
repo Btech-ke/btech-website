@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTech Plus CloudPhone — Anti-Detect Browser & Cloud Android Workspace</title>
+  <meta name="description" content="Isolate browser fingerprints, bind dedicated residential proxies, and launch full Cloud Android devices from one desktop workspace. Pay-as-you-go via M-Pesa or USDT." />
+  <link rel="icon" type="image/x-icon" href="logo.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --dark-bg: #0b1120;
+      --dark-surface: #111827;
+      --dark-border: #1e293b;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 15px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 72px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .release-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .release-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Interactive App Preview Window */
+    .app-window {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .win-titlebar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .win-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .win-brand img {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .win-controls span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .win-body {
+      padding: 18px;
+      background: #f8fafc;
+    }
+
+    .win-top-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .profile-row {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .profile-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .prof-info strong {
+      font-size: 13px;
+      display: block;
+      color: var(--text);
+    }
+
+    .prof-info span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pill-mode {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .pill-browser {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-android {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .launch-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--text);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Section Defaults */
+    section {
+      padding: 72px 0;
+    }
+
+    .sec-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .sec-head p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Two-Engine Architecture */
+    .engine-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .engine-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .engine-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .engine-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .engine-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    /* Feature Matrix */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .feat-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .feat-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feat-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-highlight {
+      background: #f0f9ff;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    th.col-highlight {
+      background: #e0f2fe;
+      color: var(--accent-hover);
+    }
+
+    /* Use Cases */
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .usecase-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .usecase-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .usecase-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Pricing Section */
+    .pricing-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+    }
+
+    .price-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .tier {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .tier-hrs {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tier-kes {
+      font-size: 18px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .tier-usdt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pay-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pay-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* Download & Installation Guide */
+    .dl-panel {
+      background: var(--dark-bg);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .dl-panel h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .dl-panel p {
+      color: #94a3b8;
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .dl-specs {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .dl-specs div {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .dl-specs div:last-child {
+      border-bottom: none;
+    }
+
+    .dl-specs span:first-child {
+      color: #64748b;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .faq-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 40px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .engine-grid,
+      .pricing-box,
+      .dl-panel {
+        grid-template-columns: 1fr;
+      }
+      .feat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .usecase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .feat-grid,
+      .usecase-grid,
+      .faq-grid,
+      .price-tiers,
+      .win-top-stats {
+        grid-template-columns: 1fr;
+      }
+      .dl-panel {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="https://www.btech.plus" class="brand">
+        <img src="logo.ico" alt="BTech Plus Logo" onerror="this.style.display='none'" />
+        <div>
+          <span class="brand-name">BTech Plus CloudPhone</span>
+          <span class="brand-tag">Anti-Detect &amp; Cloud Android</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#engines">Dual Engines</a>
+        <a href="#features">Fingerprint Control</a>
+        <a href="#compare">Comparison</a>
+        <a href="#pricing">Pay-As-You-Go</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="auth.html" class="btn btn-outline">Account Portal</a>
+        <a href="https://github.com/Btech-ke/btech-website/releases/download/v2.8.0/BTechCloudPhone.exe" class="btn btn-primary">Download v2.8.0</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="release-badge">
+          <span class="release-dot"></span>
+          <span>v2.8.0 STABLE · WINDOWS 10 / 11 (64-BIT)</span>
+        </div>
+        <h1>Isolated Browsers &amp; <span>Cloud Android</span> in One Workspace.</h1>
+        <p class="hero-lead">
+          Run clean, hardware-isolated browser profiles and full Android environments with dedicated SOCKS5/HTTP proxies, deterministic Canvas/WebGL fingerprints, and pay-as-you-go billing—no $100/month lock-in.
+        </p>
+        <div class="hero-cta-row">
+          <a href="https://github.com/Btech-ke/btech-website/releases/download/v2.8.0/BTechCloudPhone.exe" class="btn btn-primary btn-lg">
+            Download for Windows (.exe)
+          </a>
+          <a href="#engines" class="btn btn-outline btn-lg">Explore Architecture</a>
+        </div>
+        <div class="hero-meta">
+          <span>SHA-256 Verified Build</span>
+          <span>·</span>
+          <span>M-Pesa STK &amp; USDT TRC20</span>
+          <span>·</span>
+          <span>Instant Local DPAPI Encryption</span>
+        </div>
+      </div>
+
+      <!-- Live Workspace Mockup -->
+      <div class="app-window" aria-label="BTech Plus CloudPhone Workspace Preview">
+        <div class="win-titlebar">
+          <div class="win-brand">
+            <img src="logo.ico" alt="" onerror="this.style.display='none'" />
+            <span>BTech Plus Cloud · v2.8.0</span>
+          </div>
+          <div class="win-controls">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="win-top-stats">
+            <div class="stat-box">
+              <span class="stat-lbl">Balance</span>
+              <span class="stat-val">14h 30m</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">Active Profiles</span>
+              <span class="stat-val">12 Isolated</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">Storage Vault</span>
+              <span class="stat-val">DPAPI Sealed</span>
+            </div>
+          </div>
+
+          <div class="profile-row">
+            <div class="prof-info">
+              <strong>US Residential · Ads Account #04</strong>
+              <span>198.51.100.42:8000 · Win11 · Chrome 131 · WebRTC Blocked</span>
+            </div>
+            <span class="pill-mode pill-browser">Browser</span>
+            <span class="launch-tag">LAUNCH</span>
+          </div>
+
+          <div class="profile-row">
+            <div class="prof-info">
+              <strong>Pixel 7 Pro · Mobile App Session</strong>
+              <span>203.0.113.19:1080 · Android 11 · GPS &amp; Carrier Spoofed</span>
+            </div>
+            <span class="pill-mode pill-android">Android</span>
+            <span class="launch-tag">LAUNCH</span>
+          </div>
+
+          <div class="profile-row">
+            <div class="prof-info">
+              <strong>UK Mobile Browser · Emulated Touch</strong>
+              <span>192.0.2.88:3128 · Android 14 · Mobile Viewport 412×915</span>
+            </div>
+            <span class="pill-mode pill-browser">Phone Web</span>
+            <span class="launch-tag">LAUNCH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual-Engine Section -->
+  <section id="engines">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Two Engines, Single Dashboard</div>
+        <h2>Switch between Desktop Anti-Detect, Mobile Browser, and Full Android.</h2>
+        <p>
+          Most tools force you to buy separate subscriptions for anti-detect browsing and cloud phones. BTech Plus CloudPhone unifies both engines under one profile manager and one hourly balance.
+        </p>
+      </div>
+
+      <div class="engine-grid">
+        <div class="engine-card">
+          <span class="engine-tag pill-browser">ENGINE 01 · CHROMIUM ANTI-DETECT</span>
+          <h3>Desktop &amp; Phone Browser Isolation</h3>
+          <p>
+            Launch persistent Chromium environments with independent cookies, LocalStorage, IndexedDB, and per-profile hardware signatures. Switch any profile between Windows/macOS desktop or Android/iOS mobile browser emulation.
+          </p>
+          <ul class="spec-list">
+            <li><span class="check">[+]</span> Deterministic Canvas, WebGL vendor/renderer &amp; AudioContext noise</li>
+            <li><span class="check">[+]</span> Mobile User-Agent, touch points &amp; viewport emulation for phone-only web apps</li>
+            <li><span class="check">[+]</span> Automatic timezone, locale &amp; WebRTC leak protection matched to proxy IP</li>
+            <li><span class="check">[+]</span> One-click proxy health check before session timer starts</li>
+          </ul>
+        </div>
+
+        <div class="engine-card">
+          <span class="engine-tag pill-android">ENGINE 02 · CLOUD ANDROID ENVIRONMENT</span>
+          <h3>Full Android OS &amp; Native APK Execution</h3>
+          <p>
+            Run genuine Android environments for mobile-only apps, banking/fintech verifications, social apps, and SMS workflows without risking your personal handset or buying physical device farms.
+          </p>
+          <ul class="spec-list">
+            <li><span class="check">[+]</span> Direct APK &amp; XAPK installation with persistent app data per profile</li>
+            <li><span class="check">[+]</span> System-wide SOCKS5/HTTP proxy routing across all Android apps</li>
+            <li><span class="check">[+]</span> Custom GPS coordinates, device model, IMEI, and carrier parameters</li>
+            <li><span class="check">[+]</span> Virtual camera stream support for live KYC and document verification</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Capabilities -->
+  <section id="features" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Engineered for High-Trust Sessions</div>
+        <h2>Every parameter websites check, aligned automatically.</h2>
+        <p>
+          Platforms flag accounts when IP geolocation disagrees with system clock, WebRTC leaks your local adapter, or Canvas hashes collide across profiles.
+        </p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <span class="feat-code">01 / NETWORK</span>
+          <h3>SOCKS5 &amp; HTTP(S) Proxy Binding</h3>
+          <p>Bind a dedicated residential, mobile 4G/5G, or ISP proxy to each profile with built-in latency and exit-IP verification before launch.</p>
+        </div>
+
+        <div class="feat-card">
+          <span class="feat-code">02 / HARDWARE</span>
+          <h3>Persistent Fingerprint Seeds</h3>
+          <p>Each profile keeps a consistent hardware seed across restarts so websites recognize your profile as the same returning device every time.</p>
+        </div>
+
+        <div class="feat-card">
+          <span class="feat-code">03 / SECURITY</span>
+          <h3>Windows DPAPI Credential Vault</h3>
+          <p>Your login token and cached proxy credentials are sealed locally using Windows Data Protection API—never stored in plain text.</p>
+        </div>
+
+        <div class="feat-card">
+          <span class="feat-code">04 / TELEMETRY</span>
+          <h3>WebRTC &amp; DNS Leak Shield</h3>
+          <p>Prevents local LAN or ISP IP exposure through WebRTC peer connections while routing DNS resolution cleanly through your assigned proxy.</p>
+        </div>
+
+        <div class="feat-card">
+          <span class="feat-code">05 / PORTABILITY</span>
+          <h3>Encrypted Profile Backup &amp; Export</h3>
+          <p>Export your entire workspace of fingerprints, notes, and proxy configurations to JSON and migrate between workstations in seconds.</p>
+        </div>
+
+        <div class="feat-card">
+          <span class="feat-code">06 / BILLING</span>
+          <h3>True Second-by-Second Metering</h3>
+          <p>Your timer runs only while a browser or Android session is active. Close the window and your remaining hours stay preserved indefinitely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section id="compare">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Why Operators Switch</div>
+        <h2>Built for practical workflows, not bloated enterprise retainers.</h2>
+        <p>
+          Compare BTech Plus CloudPhone against traditional multi-login browsers that charge fixed monthly fees even when your profiles sit idle.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="col-highlight">BTech Plus CloudPhone</th>
+              <th>Multilogin / GoLogin</th>
+              <th>Standard VPN / Incognito</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Billing Model</strong></td>
+              <td class="col-highlight">Pay-as-you-go hours (never expires)</td>
+              <td>$49 – $199 / month recurring</td>
+              <td>Monthly subscription</td>
+            </tr>
+            <tr>
+              <td><strong>Local Payment Support</strong></td>
+              <td class="col-highlight">Instant M-Pesa STK Push &amp; USDT (TRC20)</td>
+              <td>International cards / Crypto only</td>
+              <td>International cards</td>
+            </tr>
+            <tr>
+              <td><strong>Full Android OS Engine</strong></td>
+              <td class="col-highlight">Included (native APK + virtual camera)</td>
+              <td>Browser only (no full Android OS)</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td><strong>Mobile Browser Emulation</strong></td>
+              <td class="col-highlight">Included per profile</td>
+              <td>Paid tier dependent</td>
+              <td>Basic user-agent only</td>
+            </tr>
+            <tr>
+              <td><strong>Canvas, WebGL &amp; WebRTC Isolation</strong></td>
+              <td class="col-highlight">Per-profile hardware seed</td>
+              <td>Per-profile hardware seed</td>
+              <td>Shared across all tabs</td>
+            </tr>
+            <tr>
+              <td><strong>Credential Storage</strong></td>
+              <td class="col-highlight">Windows DPAPI hardware-bound encryption</td>
+              <td>Cloud sync</td>
+              <td>Browser plaintext / basic</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Real-World Operations</div>
+        <h2>Designed for multi-account teams and solo operators.</h2>
+      </div>
+
+      <div class="usecase-grid">
+        <div class="usecase-card">
+          <h4>Remote Task &amp; AI Platforms</h4>
+          <p>Maintain clean, unlinked browser and mobile environments with stable residential IPs and zero cross-session cookie contamination.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>E-Commerce &amp; Storefronts</h4>
+          <p>Operate multiple seller accounts across regional marketplaces without triggering linked-device suspensions.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>Paid Ads &amp; Agency Accounts</h4>
+          <p>Separate client ad managers, pixels, and billing profiles inside dedicated hardware fingerprints.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>Mobile App Testing &amp; QA</h4>
+          <p>Test Android APKs, geo-restricted flows, and mobile browser layouts across clean device states on demand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Transparent Hourly Billing</div>
+        <h2>Pay only for active runtime. Top up in seconds.</h2>
+        <p>
+          No recurring card charges. Buy runtime hours whenever you need them using M-Pesa STK Push or automated USDT (TRC20) verification inside the desktop app.
+        </p>
+      </div>
+
+      <div class="pricing-box">
+        <div class="price-card featured">
+          <span class="engine-tag pill-browser">PAY-AS-YOU-GO RUNTIME</span>
+          <h3>Flexible Runtime Packages</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-top: 6px;">
+            Unlock both the Anti-Detect Browser and Cloud Android engines with a single balance. Unlimited saved proxy profiles included on every account.
+          </p>
+
+          <div class="price-tiers">
+            <div class="tier">
+              <span class="tier-hrs">STARTER · 5 HRS</span>
+              <span class="tier-kes">KES 250</span>
+              <span class="tier-usdt">~2.00 USDT (TRC20)</span>
+            </div>
+            <div class="tier">
+              <span class="tier-hrs">STANDARD · 20 HRS</span>
+              <span class="tier-kes">KES 850</span>
+              <span class="tier-usdt">~6.60 USDT (TRC20)</span>
+            </div>
+            <div class="tier">
+              <span class="tier-hrs">PRO · 60 HRS</span>
+              <span class="tier-kes">KES 2,100</span>
+              <span class="tier-usdt">~16.20 USDT (TRC20)</span>
+            </div>
+          </div>
+
+          <div class="pay-methods">
+            <span class="pay-pill">M-Pesa STK Push (Instant)</span>
+            <span class="pay-pill">USDT TRC20 (Auto-Verified)</span>
+            <span class="pay-pill">Promo &amp; Referral Codes</span>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <span class="engine-tag pill-android">INCLUDED AT ZERO EXTRA COST</span>
+          <h3>Everything in Your Workspace</h3>
+          <ul class="spec-list" style="border-top: none; padding-top: 8px;">
+            <li><span class="check">[+]</span> Unlimited saved browser &amp; Android profiles</li>
+            <li><span class="check">[+]</span> Bring your own SOCKS5 / HTTP(S) proxies</li>
+            <li><span class="check">[+]</span> Automatic live balance sync every 30 seconds</li>
+            <li><span class="check">[+]</span> Full JSON workspace backup &amp; restore</li>
+            <li><span class="check">[+]</span> Self-service account &amp; data deletion controls</li>
+            <li><span class="check">[+]</span> Direct in-app support &amp; payment receipts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Download Panel -->
+  <section id="download">
+    <div class="container">
+      <div class="dl-panel">
+        <div>
+          <div class="eyebrow" style="color: #38bdf8;">Direct Release Build</div>
+          <h2>Download BTech Plus CloudPhone v2.8.0</h2>
+          <p>
+            Install on Windows 10 or Windows 11. On first launch, the client automatically fetches the isolated Chromium and Android runtime modules on demand.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://github.com/Btech-ke/btech-website/releases/download/v2.8.0/BTechCloudPhone.exe" class="btn btn-primary btn-lg">
+              Download BTechCloudPhone.exe
+            </a>
+            <a href="auth.html" class="btn btn-outline btn-lg" style="background: transparent; color: #f8fafc; border-color: #334155;">
+              Verify Account Email
+            </a>
+          </div>
+        </div>
+
+        <div class="dl-specs">
+          <div><span>Version</span><span>v2.8.0 (Stable)</span></div>
+          <div><span>Platform</span><span>Windows 10 / 11 (x64)</span></div>
+          <div><span>Installer Type</span><span>Standalone Executable (.exe)</span></div>
+          <div><span>Local Vault</span><span>Windows DPAPI Encrypted</span></div>
+          <div><span>Hosted Mirror</span><span>GitHub Releases Official</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Frequently Asked Questions</div>
+        <h2>Setup, proxies, and billing details.</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Does my balance run out when the app is closed?</h4>
+          <p>No. Time is only deducted while an isolated browser or Android session is actively running. When you close the session, the timer stops immediately.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do I need to supply my own proxies?</h4>
+          <p>Yes. You can attach any HTTP, HTTPS, or SOCKS5 proxy (including residential and mobile proxies with username/password authentication) to each profile.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How does USDT (TRC20) verification work?</h4>
+          <p>Inside the top-up tab, tap “Get exact amount” to lock a unique USDT quote, send that exact amount on the TRON (TRC20) network, and verify your TXID automatically.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Windows SmartScreen showed a publisher prompt—is that normal?</h4>
+          <p>Yes, for newly published standalone executables. Click “More info” and “Run anyway” to launch BTechCloudPhone.exe directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="logo.ico" alt="BTech Plus Logo" style="width: 28px; height: 28px;" onerror="this.style.display='none'" />
+        <span>&copy; <span id="yr"></span> BTech Plus. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.btech.plus">BTech Plus Home</a>
+        <a href="auth.html">Account Verification</a>
+        <a href="https://github.com/Btech-ke/btech-website/releases/tag/v2.8.0">Release Notes</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
