@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTech Plus Tools — Developer Utilities, Document &amp; Sandbox Suite</title>
+  <meta name="description" content="Explore BTech Plus engineering utilities: CloudPhone Workspace, Precision PDF Studio, UI Mockup & KYC Sandbox Studio, and MailGen Automation." />
+  <link rel="icon" type="image/x-icon" href="logo.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 9px 16px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-dark {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 56px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      max-width: 780px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    /* Suite Grid */
+    section {
+      padding: 64px 0;
+    }
+
+    .sec-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .sec-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .tool-card.featured {
+      border: 1.5px solid var(--accent);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-slate {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .tool-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .tool-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .spec-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .spec-list li span.tick {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Compliance & Acceptable Use Banner */
+    .compliance-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+
+    .compliance-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .compliance-box p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .compliance-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.ico" alt="BTech Plus Logo" onerror="this.style.display='none'" />
+        <div>
+          <span class="brand-name">BTech Plus Tools</span>
+          <span class="brand-tag">Software &amp; Testing Suite</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#suite">Applications</a>
+        <a href="#compliance">Authorized Use</a>
+        <a href="auth.html">Account Portal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="btechcloudphone.html" class="btn btn-primary">CloudPhone v2.8.0</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">BTech Plus Engineering Directory</span>
+      <h1>Software utilities for QA testing, document layout, and isolated environments.</h1>
+      <p>
+        Central directory of desktop and web-based tools built by BTech Plus for developers, QA engineers, and digital operators. Launch any workspace below or verify your account credentials.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tools Directory -->
+  <section id="suite">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">Active Modules</div>
+        <h2>Select a workspace or utility</h2>
+        <p>All tools run on isolated cloud or local sandboxes with transparent pay-as-you-go usage.</p>
+      </div>
+
+      <div class="tools-grid">
+
+        <!-- 1. BTech Plus CloudPhone -->
+        <div class="tool-card featured">
+          <div>
+            <div class="tool-top">
+              <span class="badge badge-blue">DESKTOP · WINDOWS 10/11</span>
+              <span class="status-dot">v2.8.0 Live</span>
+            </div>
+            <h3>BTech Plus CloudPhone</h3>
+            <p>
+              Hardware-isolated anti-detect Chromium browser, mobile viewport emulator, and full Cloud Android OS environment with per-profile SOCKS5/HTTP proxy binding and Windows DPAPI vault encryption.
+            </p>
+            <ul class="spec-list">
+              <li><span class="tick">[+]</span> Desktop browser, mobile browser &amp; Android APK environments</li>
+              <li><span class="tick">[+]</span> Deterministic Canvas, WebGL &amp; WebRTC leak isolation</li>
+              <li><span class="tick">[+]</span> Pay-as-you-go runtime via M-Pesa STK Push &amp; USDT (TRC20)</li>
+            </ul>
+          </div>
+          <div class="tool-actions">
+            <a href="btechcloudphone.html" class="btn btn-primary">Open Product Page</a>
+            <a href="https://github.com/Btech-ke/btech-website/releases/download/v2.8.0/BTechCloudPhone.exe" class="btn btn-outline">Direct Download (.exe)</a>
+          </div>
+        </div>
+
+        <!-- 2. Precision PDF Studio -->
+        <div class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="badge badge-green">WEB APP · DOCUMENT EDITOR</span>
+              <span class="status-dot">Online</span>
+            </div>
+            <h3>Precision PDF Studio</h3>
+            <p>
+              Browser-based PDF layout, annotation, and typography inspection suite. Edit text blocks with automatic font matching, redact sensitive fields, add watermarks, and organize multi-page documents.
+            </p>
+            <ul class="spec-list">
+              <li><span class="tick">[+]</span> Inline text editing, redaction, signatures &amp; custom watermarks</li>
+              <li><span class="tick">[+]</span> Automatic font family, weight, and size matching</li>
+              <li><span class="tick">[+]</span> Instant page-by-page PDF export with passkey credit sync</li>
+            </ul>
+          </div>
+          <div class="tool-actions">
+            <a href="https://vfx-sym0.onrender.com/index.html" target="_blank" rel="noopener" class="btn btn-dark">Launch PDF Studio</a>
+          </div>
+        </div>
+
+        <!-- 3. VFX ID Layout & KYC Sandbox Studio -->
+        <div class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="badge badge-amber">WEB APP · UI &amp; KYC SANDBOX</span>
+              <span class="status-dot">Online</span>
+            </div>
+            <h3>VFX Layout &amp; KYC Sandbox Studio</h3>
+            <p>
+              Graphic template renderer and synthetic specimen generator built for UI/UX designers, OCR pipeline developers, and automated KYC onboarding QA teams testing document capture flows.
+            </p>
+            <ul class="spec-list">
+              <li><span class="tick">[+]</span> Front &amp; back layout preview across 21 regional template presets</li>
+              <li><span class="tick">[+]</span> Automated portrait background cleanup &amp; alignment guides</li>
+              <li><span class="tick">[+]</span> Built strictly for software QA, OCR training &amp; design mockups</li>
+            </ul>
+          </div>
+          <div class="tool-actions">
+            <a href="https://vfx-sym0.onrender.com/index.html" target="_blank" rel="noopener" class="btn btn-dark">Launch ID Layout Studio</a>
+          </div>
+        </div>
+
+        <!-- 4. BTech MailGen Automation -->
+        <div class="tool-card">
+          <div>
+            <div class="tool-top">
+              <span class="badge badge-slate">AUTOMATION · QA WORKFLOWS</span>
+              <span class="status-dot">Available</span>
+            </div>
+            <h3>MailGen &amp; Account Sandbox</h3>
+            <p>
+              Automated inbox provisioning and sign-up flow testing utility for QA engineers validating registration pipelines, verification emails, and multi-step onboarding sequences.
+            </p>
+            <ul class="spec-list">
+              <li><span class="tick">[+]</span> FastAPI &amp; Playwright browser automation integration</li>
+              <li><span class="tick">[+]</span> Streamlined verification code &amp; inbox capture for app testing</li>
+              <li><span class="tick">[+]</span> Compatible with BTech CloudPhone isolated browser profiles</li>
+            </ul>
+          </div>
+          <div class="tool-actions">
+            <a href="mailgen.html" class="btn btn-outline">Open MailGen Module</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Acceptable Use & Legal Compliance Statement -->
+  <section id="compliance" class="sec-alt">
+    <div class="container">
+      <div class="compliance-box">
+        <h3>Authorized Use &amp; Sandbox Compliance Notice</h3>
+        <p>
+          All utilities hosted under the BTech Plus Tools directory—including <strong>Precision PDF Studio</strong>, <strong>VFX Layout &amp; KYC Sandbox Studio</strong>, <strong>MailGen</strong>, and <strong>BTech Plus CloudPhone</strong>—are developed exclusively for legitimate software quality assurance, OCR/computer-vision testing, graphic template design, privacy research, and authorized multi-account administration.
+        </p>
+        <p>
+          Users are solely responsible for ensuring their use of these tools complies with all applicable local and international laws, platform Terms of Service, and data protection regulations. BTech Plus prohibits the generation, alteration, or use of synthetic documents or isolated environments for misrepresentation, identity fraud, or unauthorized access.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="logo.ico" alt="BTech Plus Logo" style="width: 28px; height: 28px;" onerror="this.style.display='none'" />
+        <span>&copy; <span id="yr"></span> BTech Plus. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Main Website</a>
+        <a href="btechcloudphone.html">CloudPhone</a>
+        <a href="auth.html">Account Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
