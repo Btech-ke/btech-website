@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BTECH Plus - Empowering Digital Futures</title>
+    <link rel="icon" type="image/x-icon" href="logo.ico">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
     </style>
@@ -60,7 +61,7 @@
         }
         .eta-banner a:hover { color: #fff; border-color: #fff; text-shadow: 0 0 10px var(--neon-green); }
         .close-banner { background: none; border: none; color: white; cursor: pointer; font-size: 1.5rem; line-height: 1; transition: 0.3s; }
-        .close-banner:hover { color: var(--neon-red); }
+        .close-banner:hover { color: #ff4500; }
 
         /* --- NAVIGATION --- */
         header {
@@ -81,7 +82,7 @@
             text-decoration: none; letter-spacing: -0.5px;
         }
 
-        .nav-menu { display: flex; gap: 30px; list-style: none; }
+        .nav-menu { display: flex; gap: 26px; list-style: none; }
         .nav-menu a {
             color: var(--text-muted); text-decoration: none;
             font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
@@ -139,34 +140,31 @@
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 50px; align-items: center; }
 
         .glass-card {
-            border: 1px solid var(--glass-border); text-decoration: none; /* Makes the whole card clickable */
+            border: 1px solid var(--glass-border); text-decoration: none;
             padding: 40px 30px; transition: all 0.4s ease; position: relative; overflow: hidden; border-radius: 20px;
             display: flex; flex-direction: column; z-index: 1;
         }
 
-        /* The Image Background */
         .glass-card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background-size: cover; background-position: center;
             z-index: -2; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        /* The Dark Overlay for readability */
         .glass-card::after {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(to bottom, rgba(5,5,5,0.85), rgba(0,0,0,0.98));
             z-index: -1; transition: all 0.4s ease;
         }
 
-        /* Individual Images for Cards (Unsplash - African Professionals) */
-        .card-cyber::before { background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80'); } /* Cyber/Office */
-        .card-learning::before { background-image: url('https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80'); } /* Learning/Student */
-        .card-business::before { background-image: url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=800&q=80'); } /* Business/Meeting */
-        .card-repair::before { background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80'); } /* Tech/Hardware */
+        .card-cyber::before { background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80'); }
+        .card-learning::before { background-image: url('https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80'); }
+        .card-business::before { background-image: url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=800&q=80'); }
+        .card-repair::before { background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80'); }
+        .card-tools::before { background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80'); }
 
-        /* Hover Effects - Zoom image, tint overlay, and border glow */
         .glass-card:hover { transform: translateY(-10px); }
-        .glass-card:hover::before { transform: scale(1.1); } /* Smooth zoom */
+        .glass-card:hover::before { transform: scale(1.1); }
 
         .card-cyber:hover::after { background: linear-gradient(to bottom, rgba(0, 245, 255, 0.15), rgba(0,0,0,0.95)); }
         .card-cyber:hover { border-color: var(--neon-blue); box-shadow: 0 10px 40px rgba(0, 245, 255, 0.2); }
@@ -180,7 +178,9 @@
         .card-repair:hover::after { background: linear-gradient(to bottom, rgba(255, 69, 0, 0.15), rgba(0,0,0,0.95)); }
         .card-repair:hover { border-color: #ff4500; box-shadow: 0 10px 40px rgba(255, 69, 0, 0.2); }
 
-        /* Card Content Styles */
+        .card-tools:hover::after { background: linear-gradient(to bottom, rgba(0, 255, 136, 0.15), rgba(0,0,0,0.95)); }
+        .card-tools:hover { border-color: var(--neon-green); box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2); }
+
         .card-img-container {
             width: 110px; height: 110px; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px);
             border-radius: 20px; display: flex; align-items: center; justify-content: center;
@@ -192,16 +192,15 @@
 
         .glass-card h3 { font-size: 1.6rem; margin-bottom: 15px; color: #fff; font-weight: 700; }
         .glass-card p { color: var(--text-muted); margin-bottom: 25px; line-height: 1.6; flex-grow: 1; transition: color 0.3s; }
-        .glass-card:hover p { color: #fff; } /* Brightens text on hover */
+        .glass-card:hover p { color: #fff; }
 
-        /* Using a span instead of an 'a' tag here so we don't nest links */
         .card-link {
             font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;
             display: inline-flex; align-items: center; gap: 8px; transition: 0.3s;
         }
         .glass-card:hover .card-link { gap: 12px; filter: brightness(1.2); }
 
-        /* --- ABOUT (ENLARGED CEO IMAGE) --- */
+        /* --- ABOUT --- */
         .ceo-wrapper { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
         .ceo-img {
             width: 180px; height: 180px; border-radius: 50%;
@@ -306,6 +305,7 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="pages/online-cyber.html" style="color: var(--neon-green);">Cyber Services</a></li>
+                    <li><a href="tools.html" style="color: var(--neon-blue);">Tools &amp; Cloud</a></li>
                     <li><a href="#download">Download</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -319,6 +319,7 @@
                 <a href="#about" style="color:white; text-decoration:none; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05);" onclick="toggleMenu()">About</a>
                 <a href="#services" style="color:white; text-decoration:none; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05);" onclick="toggleMenu()">Services</a>
                 <a href="pages/online-cyber.html" style="color:var(--neon-green); text-decoration:none; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05);">Cyber Services</a>
+                <a href="tools.html" style="color:var(--neon-blue); text-decoration:none; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05);">Tools &amp; Cloud</a>
                 <a href="#download" style="color:white; text-decoration:none; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05);" onclick="toggleMenu()">Download</a>
                 <button class="btn-primary" onclick="openLogin(); toggleMenu();" style="width:100%; margin-top: 10px; clip-path: none; border-radius: 5px;">Staff Login</button>
             </div>
@@ -335,11 +336,11 @@
                     <a href="#services" class="btn-primary">
                         <i class="fas fa-rocket"></i> Explore Services
                     </a>
+                    <a href="tools.html" class="btn-secondary" style="border-color: rgba(0, 245, 255, 0.4);">
+                        <i class="fas fa-layer-group"></i> Software &amp; Cloud Suite
+                    </a>
                     <a href="#download" class="btn-secondary">
                         <i class="fab fa-android"></i> Get App
-                    </a>
-                    <a href="order.html" class="btn-secondary">
-                        <i class="fas fa-tshirt"></i> Buy Shirts
                     </a>
                     <a href="campus-pathway.html" class="btn-primary">
                         <i class="fas fa-graduation-cap"></i> Campus Pathway
@@ -355,6 +356,15 @@
             </div>
             
             <div class="grid-3">
+                <a href="tools.html" class="glass-card card-tools">
+                    <div class="card-img-container" style="border-color: rgba(0, 255, 136, 0.25);">
+                        <img src="logo.ico" alt="Software & Cloud Suite" onerror="this.style.display='none'">
+                    </div>
+                    <h3 style="color: var(--neon-green);">Software &amp; Cloud Suite</h3>
+                    <p>Access BTech Plus CloudPhone, Precision PDF Studio, VFX Layout &amp; KYC Sandbox, and QA automation utilities.</p>
+                    <span class="card-link" style="color: var(--neon-green);">Launch Suite <i class="fas fa-arrow-right"></i></span>
+                </a>
+
                 <a href="online-cyber.html" class="glass-card card-cyber">
                     <div class="card-img-container" style="border-color: rgba(0, 245, 255, 0.2);">
                         <img src="cyber.png" alt="Cyber Services" onerror="this.style.display='none'">
@@ -444,9 +454,14 @@
                 <h2 style="font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 20px; color: white; font-weight: 800;">BTECH Plus V1.1</h2>
                 <p style="color: var(--text-muted); margin-bottom: 40px; font-family: 'JetBrains Mono', monospace; font-size: 1.1rem;">btechplus_v1.1.apk | 5MB | Android</p>
                 
-                <button class="btn-primary" onclick="downloadApp()">
-                    <i class="fas fa-download"></i> Download APK
-                </button>
+                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="downloadApp()">
+                        <i class="fas fa-download"></i> Download Android APK
+                    </button>
+                    <a href="btechcloudphone.html" class="btn-secondary">
+                        <i class="fab fa-windows"></i> CloudPhone Desktop v2.8.0
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -462,9 +477,10 @@
                     <div class="footer-col">
                         <h4>QUICK LINKS</h4>
                         <a href="#home">Home</a>
-                        <a href="#services">Services</a>
+                        <a href="tools.html">Software &amp; Cloud Suite</a>
+                        <a href="btechcloudphone.html">CloudPhone Desktop</a>
                         <a href="online-cyber.html">Cyber Services</a>
-                        <a href="#contact">Contact</a>
+                        <a href="auth.html">Account Portal</a>
                     </div>
                     <div class="footer-col">
                         <h4>CONTACT US</h4>
@@ -482,7 +498,7 @@
                     </div>
                 </div>
                 <div style="text-align: center; color: rgba(255,255,255,0.3); font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; margin-top: 50px; font-family: 'Space Grotesk', sans-serif;">
-                    &copy; 2025 BTECH Plus. All rights reserved. Built for the future.
+                    &copy; 2026 BTECH Plus. All rights reserved. Built for the future.
                 </div>
             </div>
         </footer>
