@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTech Plus Cloud · Account Verification</title>
+  <link rel="icon" type="image/x-icon" href="logo.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-color: #0f172a;
+      --muted-text: #64748b;
+      --accent-color: #0284c7;
+      --accent-hover: #0369a1;
+      --nav-active-bg: #f1f5f9;
+      --success-color: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger-color: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning-color: #d97706;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-color);
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      background: #fff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-text);
+      background: var(--nav-active-bg);
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      padding: 32px 28px;
+    }
+
+    .card-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-color);
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted-text);
+      margin-bottom: 22px;
+    }
+
+    .account-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-color);
+      background: var(--nav-active-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 18px;
+      word-break: break-all;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-color);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      height: 40px;
+      padding: 0 42px 0 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-color);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-text);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .toggle-pw:hover {
+      color: var(--text-color);
+    }
+
+    .btn {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      margin-top: 10px;
+    }
+
+    .btn-outline:hover {
+      background: var(--nav-active-bg);
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #15803d;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-color);
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid var(--border-color);
+      border-top-color: var(--accent-color);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--card-bg);
+      padding: 14px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-text);
+    }
+
+    .footer a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="https://www.btech.plus">
+      <img src="logo.ico" alt="BTech Plus Logo" onerror="this.style.display='none'" />
+      <div class="brand-text">
+        <span class="brand-title">BTech Plus Cloud</span>
+        <span class="brand-sub">Workspace &amp; Identity</span>
+      </div>
+    </a>
+    <span class="status-pill" id="modeBadge">SECURITY</span>
+  </header>
+
+  <main class="main-wrap">
+    <div class="card">
+      <img class="card-logo" src="logo.ico" alt="BTech Plus" onerror="this.style.display='none'" />
+
+      <!-- Loading State -->
+      <div id="viewLoading">
+        <div class="spinner"></div>
+        <div class="eyebrow">Verifying Request</div>
+        <h1>Checking security link…</h1>
+        <p class="desc">Please wait a moment while we validate your request with BTech Plus authentication servers.</p>
+      </div>
+
+      <!-- Alert Banner -->
+      <div id="alertBox" class="alert"></div>
+
+      <!-- Password Reset Form -->
+      <form id="viewReset" class="hidden" novalidate>
+        <div class="eyebrow">Password Recovery</div>
+        <h1>Set a new password</h1>
+        <p class="desc">Choose a strong password for your BTech Plus Cloud account.</p>
+
+        <div id="resetEmailChip" class="account-chip hidden"></div>
+
+        <div class="field-group">
+          <label for="newPassword">New Password</label>
+          <div class="input-wrap">
+            <input type="password" id="newPassword" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+            <button type="button" class="toggle-pw" data-target="newPassword">SHOW</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <div class="input-wrap">
+            <input type="password" id="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password" required />
+            <button type="button" class="toggle-pw" data-target="confirmPassword">SHOW</button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnResetSubmit" class="btn btn-primary">Update Password</button>
+      </form>
+
+      <!-- Completed / Fallback State -->
+      <div id="viewDone" class="hidden">
+        <div class="eyebrow" id="doneEyebrow">Account Status</div>
+        <h1 id="doneTitle">Verification complete</h1>
+        <p class="desc" id="doneDesc">You can now return to the BTech Plus Cloud desktop application and sign in.</p>
+        <a href="https://www.btech.plus" class="btn btn-primary">Return to BTech Plus</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; <span id="year"></span> BTech Plus &middot; <a href="https://www.btech.plus">www.btech.plus</a>
+  </footer>
+
+  <!-- Firebase App (Compat v10 for clean single-file hosting on GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // REPLACE THIS CONFIG WITH YOUR FIREBASE PROJECT SETTINGS
+    // (Firebase Console -> Project Settings -> General -> Your apps -> Web app)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_WEB_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID"
+    };
+
+    const viewLoading = document.getElementById("viewLoading");
+    const viewReset = document.getElementById("viewReset");
+    const viewDone = document.getElementById("viewDone");
+    const alertBox = document.getElementById("alertBox");
+    const modeBadge = document.getElementById("modeBadge");
+
+    function showAlert(msg, type) {
+      alertBox.textContent = msg;
+      alertBox.className = "alert show " + (type === "success" ? "alert-success" : "alert-error");
+    }
+
+    function clearAlert() {
+      alertBox.className = "alert";
+      alertBox.textContent = "";
+    }
+
+    function showDone(eyebrow, title, desc) {
+      viewLoading.classList.add("hidden");
+      viewReset.classList.add("hidden");
+      document.getElementById("doneEyebrow").textContent = eyebrow;
+      document.getElementById("doneTitle").textContent = title;
+      document.getElementById("doneDesc").textContent = desc;
+      viewDone.classList.remove("hidden");
+    }
+
+    // Password visibility toggles
+    document.querySelectorAll(".toggle-pw").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const input = document.getElementById(btn.getAttribute("data-target"));
+        if (!input) return;
+        const isPw = input.type === "password";
+        input.type = isPw ? "text" : "password";
+        btn.textContent = isPw ? "HIDE" : "SHOW";
+      });
+    });
+
+    (async function initAuthHandler() {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get("mode");
+      const oobCode = params.get("oobCode");
+
+      if (!mode || !oobCode) {
+        modeBadge.textContent = "PORTAL";
+        showDone(
+          "BTech Plus Identity",
+          "Account Security Portal",
+          "This page handles email verification and password reset links sent to your inbox. Open the link directly from your email to continue."
+        );
+        return;
+      }
+
+      if (firebaseConfig.apiKey === "YOUR_FIREBASE_WEB_API_KEY") {
+        viewLoading.classList.add("hidden");
+        showAlert("Configuration pending: Add your Firebase Web API key in auth.html.", "error");
+        return;
+      }
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+
+      if (mode === "verifyEmail") {
+        modeBadge.textContent = "EMAIL VERIFY";
+        try {
+          await auth.applyActionCode(oobCode);
+          showAlert("Your email address has been verified.", "success");
+          showDone(
+            "Verification Complete",
+            "Email verified",
+            "Your BTech Plus Cloud account is now verified. Open the desktop app and sign in to access your workspace."
+          );
+        } catch (err) {
+          viewLoading.classList.add("hidden");
+          showAlert(
+            "This verification link has expired or has already been used. Request a new verification email from the BTech Plus Cloud login screen.",
+            "error"
+          );
+          showDone(
+            "Link Expired",
+            "Unable to verify email",
+            "Return to the BTech Plus Cloud login screen, enter your email and password, and click “Resend verification email”."
+          );
+        }
+        return;
+      }
+
+      if (mode === "resetPassword") {
+        modeBadge.textContent = "RESET PASSWORD";
+        try {
+          const email = await auth.verifyPasswordResetCode(oobCode);
+          viewLoading.classList.add("hidden");
+          const chip = document.getElementById("resetEmailChip");
+          chip.textContent = "Account: " + email;
+          chip.classList.remove("hidden");
+          viewReset.classList.remove("hidden");
+
+          viewReset.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            clearAlert();
+
+            const pw1 = document.getElementById("newPassword").value;
+            const pw2 = document.getElementById("confirmPassword").value;
+
+            if (pw1.length < 6) {
+              showAlert("Password must be at least 6 characters long.", "error");
+              return;
+            }
+            if (pw1 !== pw2) {
+              showAlert("The two passwords do not match.", "error");
+              return;
+            }
+
+            const btn = document.getElementById("btnResetSubmit");
+            btn.disabled = true;
+            btn.textContent = "Updating password…";
+
+            try {
+              await auth.confirmPasswordReset(oobCode, pw1);
+              showAlert("Your password has been updated.", "success");
+              showDone(
+                "Password Updated",
+                "Password reset successful",
+                "Your password has been changed. Return to the BTech Plus Cloud desktop application and sign in with your new password."
+              );
+            } catch (submitErr) {
+              btn.disabled = false;
+              btn.textContent = "Update Password";
+              showAlert(submitErr.message || "Could not update password. Please request a new reset link.", "error");
+            }
+          });
+        } catch (err) {
+          viewLoading.classList.add("hidden");
+          showAlert("This password reset link is invalid or has expired. Request a new reset link from the desktop app.", "error");
+          showDone(
+            "Link Expired",
+            "Reset link invalid",
+            "Open BTech Plus Cloud and click “Forgot password?” to request a fresh reset email."
+          );
+        }
+        return;
+      }
+
+      if (mode === "recoverEmail") {
+        modeBadge.textContent = "RECOVERY";
+        try {
+          await auth.applyActionCode(oobCode);
+          showAlert("Your original email address has been restored.", "success");
+          showDone(
+            "Account Restored",
+            "Email address recovered",
+            "Your original email address is active again. We recommend updating your password immediately."
+          );
+        } catch (err) {
+          viewLoading.classList.add("hidden");
+          showAlert("This recovery link is no longer valid.", "error");
+        }
+        return;
+      }
+
+      viewLoading.classList.add("hidden");
+      showAlert("Unsupported authentication action.", "error");
+    })();
+  </script>
+</body>
+</html>
