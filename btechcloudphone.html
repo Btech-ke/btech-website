@@ -170,6 +170,17 @@
       font-size: 15px;
     }
 
+    .inline-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover {
+      color: var(--accent-hover);
+    }
+
     /* Hero Section */
     .hero {
       padding: 64px 0 72px;
@@ -990,6 +1001,14 @@
           <h3>True Second-by-Second Metering</h3>
           <p>Your timer runs only while a browser or Android session is active. Close the window and your remaining hours stay preserved indefinitely.</p>
         </div>
+
+        <div class="feat-card">
+          <span class="feat-code">07 / VIRTUAL CAMERA</span>
+          <h3>OBS Studio (Optional Companion)</h3>
+          <p>
+            Need a virtual camera or custom video feed? Install <a href="https://obsproject.com/download" target="_blank" rel="noopener" class="inline-link">OBS Studio</a> and start <em>Virtual Camera</em> before launching—standard browser sessions do not require it.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -1168,7 +1187,7 @@
         </div>
 
         <div class="dl-specs">
-          <div><span>Version</span><span>v2.10.0(Stable)</span></div>
+          <div><span>Version</span><span>v2.10.0 (Stable)</span></div>
           <div><span>Platform</span><span>Windows 10 / 11 (x64)</span></div>
           <div><span>Package Type</span><span>Windows Setup Installer (.exe)</span></div>
           <div><span>Local Vault</span><span>Windows DPAPI Encrypted</span></div>
@@ -1202,6 +1221,12 @@
         <div class="faq-item">
           <h4>Windows SmartScreen showed a publisher prompt—is that normal?</h4>
           <p>Yes, for newly published standalone installers. Click “More info” and “Run anyway” to install BTech Plus CloudPhone directly.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do I need to download OBS Studio?</h4>
+          <p>
+            Only if your workflow needs a virtual camera or custom video feed. If you don't have it yet, get it from <a href="https://obsproject.com/download" target="_blank" rel="noopener" class="inline-link">obsproject.com/download</a> and turn on <strong>Virtual Camera</strong> before launching your session; standard browser profiles work without it.
+          </p>
         </div>
       </div>
     </div>
